@@ -1,22 +1,53 @@
 # Grove HR demo
 
-[Launch Grove HR](https://aceguy17.github.io/grove-hr/) or open index.html in a recent browser. The entire demo runs offline. The sample organisation and HR transactions are fictional. All users of the browser profile share the same local demo, without authentication. Do not enter real employee data.
+[Launch Grove](https://aceguy17.github.io/grove-hr/) or open `index.html` in a recent browser. The whole demo is one offline page: no server, no sign-in and no external calls. Every person, company and partner in it is fictional. Changes are saved in your browser only; use **Demo settings → Reset** to start again.
 
-## Five-minute tour
+Grove is an original HR and workforce platform demo for Australian employers with 100 to 5,000 staff, multiple sites and a mix of salaried and shift workers.
 
-1. In Recruitment, hire Harper Lee. Confirm the offer details and follow the new record into Onboarding. Tick off a task and find Harper in People.
-2. From Approvals, approve a leave request. Open Calendar and select the date. In Roster, try assigning that employee a shift during leave.
-3. Approve a timesheet. Open Payroll and simulate a pay run. Check that those hours leave the outstanding list and appear in the run history.
-4. In Performance, edit a goal, propose a pay change or nominate a successor. A demo administrator can approve their own proposals.
-5. Mark a course complete in Learning. Check the updated figures in Insights and export the directory as CSV.
-6. Use Demo settings to reset. Reset removes your edits from the current browser storage.
+## Try it in five minutes
+
+1. Open **Guided demo** (any role). It follows one new starter, Harper Lee, through a signed offer, an expiring credential, a shift change, a payroll correction and a salary review. Each step sets up the scenario and opens the right screen as the right role, and the final table records who acted, what needed approval and whether anything was re-typed.
+2. Use the **Viewing as** switch (top right) to move between the four roles. Navigation, records and figures change with the role.
+
+| Role | Persona | Sees |
+| --- | --- | --- |
+| Employee | Mia Bennett, casual, Parramatta Venue | Own profile and self-service, shifts, time, learning, review, surveys, recognition, wellbeing |
+| Line manager | Noah Martin, Venue Manager | Their team only (row-level access), roster and costs, approvals, onboarding, compliance, pay proposals |
+| HR administrator | Priya Shah | Everything, including administration, benchmarks and nine-box |
+| Payroll officer | Daniel Kim | Payroll integration, pay runs, payroll-owned field approvals |
+
+## What’s covered
+
+| Area | Highlights |
+| --- | --- |
+| HR Core and self-service | Positions carry department, location, entity, grade and required credentials. Self-service edits apply instantly or go for verification (bank details route to payroll). Transfers preview what changes automatically and what needs a decision. Each profile shows who can see it. |
+| Org chart | Position hierarchy with vacancies, criticality and people holding two positions. |
+| Insights | Management pack with a consistent turnover definition (toggle internal transfers), reconciliation notes, plain-English data assistant that explains how it worked each answer out, report builder, dashboards, scheduling and hourly refresh timestamp. |
+| Recruitment | Pipeline, AI-drafted adverts and interview guides (labelled), transparent screening scores with evidence, a warning when a mandatory criterion rejects too many applicants, background checks with fees, e-signature offers, talent pools, agency source, source and time-to-hire reports. |
+| Onboarding and compliance | Workflows by department, location or entity; tasks for starter, manager, HR, IT and payroll with relative due dates; starter dashboard preview; delayed start and withdrawn offer handling; credential matrix with expiry, evidence and roster-risk warnings. |
+| Rostering and time | Week roster with live cost (weekend, evening, casual loading and overtime), rules that warn or block (credentials, rest, shift length, leave, overlaps), sick call to open shift to compare replacements, publish, employee swaps, pick-ups and availability, clock-in by location or photo, timesheet variances resolved with reasons and version history. |
+| Payroll | Pay run preparation and authorisation, STP / ABA / SuperStream outputs (simulated), field ownership, two-way sync with conflicts, failures, an outage simulation and idempotent replay. |
+| Pay reviews | Salary benchmarks with confidence and explanation (current position or proposed description), budgets, policy colour flags, scenario modelling, batch letters, send to payroll with effective date, gender pay gap overall and by grade. |
+| Performance | Configurable stages and timing, OKRs, self and manager scores, calculated or manual overall, 360 feedback with visibility set up front, check-ins with evidence, reopening. |
+| Careers and succession | AI-drafted capability frameworks for HR approval, developmental assessments and recommended learning, critical-role heat map, successors and readiness, nine-box, aspirations questionnaire. |
+| Learning | Assignment rules by department, location or position, course player with randomised quiz and pass mark, credentials awarded on completion, SCORM 1.2 import, library, course builder from slides or a prompt, versioned republishing, training matrix and export. |
+| Engagement | Surveys with question bank, triggers, save-and-resume and anonymity thresholds, recognition feed with badges and points, awards with voting, benefits marketplace and a confidential wellbeing service with anonymised reporting. |
+| Administration | AI master and per-feature switches (everything still works with AI off), AI audit log comparing suggestions with final versions, admin assistant, API keys, webhooks and delivery retries, test environment, role permission matrix, SSO and MFA settings, full audit log, and a 60-day rollout tracker with before-and-after measures. |
 
 ## Simulation limits
 
-The roster assumes one same-day shift per employee per date. Timesheets are submitted separately. Gross estimates use the current hourly rate, without award interpretation, tax, super, overtime, breaks or paid leave. The mini trend lines on the dashboard are decorative samples. No external services, emails, AI, signatures or payments are connected. Browser settings and the file location can affect local storage.
+Pay, tax and super figures are flat estimates, not award interpretation. Roster loadings are illustrative. AI features are rule-based stand-ins that run in the browser and are labelled as drafts. Background checks, e-signatures, emails, job boards, payroll engines and benefits are simulated; no data leaves the page.
 
-## Source
+## Source and build
 
-Run `node build.cjs` inside this directory to regenerate index.html using the bundled assets. The optional check.cjs browser test requires the playwright Node package and Google Chrome. Run it from this directory with `node check.cjs`.
+The source is in [`app/`](app/) (React, TypeScript, Tailwind CSS, Vite). The build inlines everything into a single `index.html` at the repository root, which GitHub Pages serves.
 
-Portrait samples from [Random User](https://randomuser.me/photos). Lucide icon and Inter font licences are included.
+```bash
+cd app
+npm install
+npm run dev      # local development server
+npm run build    # type-check, build, copy index.html to the repository root
+npm run e2e      # browser test of the main flows (needs Google Chrome)
+```
+
+Sample portraits from [Random User](https://randomuser.me/photos). Inter font ([OFL](OFL.txt)) and Lucide icons ([licence](Lucide-LICENSE.txt)).

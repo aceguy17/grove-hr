@@ -1,4 +1,0 @@
-const fs=require('fs'),read=f=>fs.readFileSync(f,'utf8'),b64=f=>fs.readFileSync(f).toString('base64')
-const js=read('app.js'),icons=require('./icons.json')
-let html='<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grove · People workspace</title><style>@font-face{font-family:Inter;src:url(data:font/ttf;base64,'+b64('inter.ttf')+');font-weight:100 900}'+read('style.css')+'</style><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script>const icons='+JSON.stringify(icons)+',pics='+JSON.stringify(Array.from({length:16},(_,i)=>'data:image/jpeg;base64,'+b64('photos/'+i+'.jpg')))+';\n'+js+'</script><!-- Inter '+read('OFL.txt')+' Lucide '+read('Lucide-LICENSE.txt')+' Sample portraits https://randomuser.me/photos --></html>'
-fs.writeFileSync('index.html',html)
