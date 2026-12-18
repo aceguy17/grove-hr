@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/publish.mjs",
+    "build": "tsc -b && vite build && node scripts/publish.mjs && vite build -c vite.console.config.ts && node scripts/publish-console.mjs",
     "typecheck": "tsc -b",
-    "e2e": "node scripts/e2e.cjs"
+    "e2e": "node scripts/e2e.cjs",
+    "build:console": "tsc -b && vite build -c vite.console.config.ts && node scripts/publish-console.mjs",
+    "dev:console": "vite --open /console.html"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",

@@ -2,6 +2,8 @@
 
 **Marketing website:** [aceguy17.github.io/grove-hr/site/](https://aceguy17.github.io/grove-hr/site/) (static HTML and CSS in [`site/`](site/), with screenshots taken from this demo).
 
+**Customer admin console:** [aceguy17.github.io/grove-hr/console/](https://aceguy17.github.io/grove-hr/console/) (Grove Control, the vendor back office for managing the companies that subscribe to Grove; see below).
+
 [Launch Grove](https://aceguy17.github.io/grove-hr/) or open `index.html` in a recent browser. The whole demo is one offline page: no server, no sign-in and no external calls. Every person, company and partner in it is fictional. Changes are saved in your browser only; use **Demo settings → Reset** to start again.
 
 Grove is an original HR and workforce platform demo for Australian employers with 100 to 5,000 staff, multiple sites and a mix of salaried and shift workers.
@@ -63,3 +65,23 @@ npm run e2e      # browser test of the main flows (needs Google Chrome)
 ```
 
 Sample portraits from [Random User](https://randomuser.me/photos). Inter font ([OFL](OFL.txt)) and Lucide icons ([licence](Lucide-LICENSE.txt)).
+
+## Grove Control (customer admin console)
+
+[`console/index.html`](console/index.html) is the back office Grove's own team uses to run customer accounts. Like the demo, it is one offline page with fictional data saved in your browser (**Reset** in the sidebar starts again). Source is in [`app/src/console/`](app/src/console/).
+
+Sign in as one of four team roles to see what each may do: **Owner** (everything, including plans and team access), **Customer success** (new customers, trials, plan changes, customer admins), **Support** (tickets, customer admins, sign in as customer) and **Finance** (invoices, payments, refunds, suspend and cancel).
+
+| Area | What you can do |
+| --- | --- |
+| Overview | MRR, ARR, paying customers, billable employees and overdue amounts; 12-month MRR chart; revenue by plan; a "needs attention" list (overdue invoices, trials ending, at-risk accounts, urgent tickets); annual renewals in the next 90 days |
+| Customers | Search, filter by status, plan and success manager, sort, export CSV; create a customer with a 30-day trial or straight onto a paid plan |
+| Customer record | Overview with health score breakdown and internal notes; subscription changes (plan, seats, monthly or annual, add-on modules, coupon, discount, negotiated price) with a live preview and prorated invoice or credit; invoices with mark paid, reminders, void, refund or credit, one-off charges and payment method; customer admin users (invite, resend, reset password, reset MFA, transfer ownership, remove); usage and module adoption; tickets; SSO, AI and sandbox switches; data export; activity timeline |
+| Lifecycle | Extend or convert a trial, suspend with a reason, reactivate, cancel with a reason (optionally voiding unpaid invoices), delete a cancelled workspace after typing its name, and "sign in as customer" with a required reason that is written to the audit log |
+| Billing | All invoices with GST, collected this month, awaiting payment, overdue, a dunning panel, "check for overdue", "run billing" for renewals due today, CSV export |
+| Support | One queue for every customer, by priority; assign, change status and priority, reply or add internal notes |
+| Plans & pricing | Edit plan prices, minimums and included modules; add-on prices; coupons |
+| Team & access | Console team members, their roles and the permission matrix |
+| Audit log | Every console action with who and when, searchable and exportable |
+
+Build with `cd app && npm run build:console` (or `npm run build` for both pages) and check with `node scripts/e2e-console.cjs`.
