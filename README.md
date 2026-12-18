@@ -21,7 +21,7 @@ Grove is an original HR and workforce platform demo for Australian employers wit
 | Area | Highlights |
 | --- | --- |
 | HR Core and self-service | Positions carry department, location, entity, grade and required credentials. Self-service edits apply instantly or go for verification (bank details route to payroll). Transfers preview what changes automatically and what needs a decision. Each profile shows who can see it. |
-| Org chart | Position hierarchy with vacancies, criticality and people holding two positions. |
+| Org chart | Position hierarchy with vacancies, criticality and people holding two positions. HR can drag a position onto another to change its reporting line, after a preview of who gains and loses access, with undo and a guard against circular reporting. |
 | Insights | Management pack with a consistent turnover definition (toggle internal transfers), reconciliation notes, plain-English data assistant that explains how it worked each answer out, report builder, dashboards, scheduling and hourly refresh timestamp. |
 | Recruitment | Pipeline, AI-drafted adverts and interview guides (labelled), transparent screening scores with evidence, a warning when a mandatory criterion rejects too many applicants, background checks with fees, e-signature offers, talent pools, agency source, source and time-to-hire reports. |
 | Onboarding and compliance | Workflows by department, location or entity; tasks for starter, manager, HR, IT and payroll with relative due dates; starter dashboard preview; delayed start and withdrawn offer handling; credential matrix with expiry, evidence and roster-risk warnings. |
