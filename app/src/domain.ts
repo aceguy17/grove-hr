@@ -245,3 +245,19 @@ export const workedHours = (t: Pick<Timesheet, 'start' | 'end' | 'breakMins'>) =
 export const rosteredHours = (t: Timesheet) => (t.rosterStart && t.rosterEnd ? Math.max(0, spanHours(t.rosterStart, t.rosterEnd) - t.breakMins / 60) : 0)
 /** Clocked hours minus rostered hours. Positive means the person worked longer than rostered. */
 export const timesheetVariance = (t: Timesheet) => (t.rosterStart ? workedHours(t) - rosteredHours(t) : 0)
+
+/* ------------------------------ Leave ------------------------------ */
+
+const TAKEN = (s: State, id: string, kind: string) => s.leave.filter((l) => l.employeeId === id && l.kind === kind && l.status === 'Approved' && l.from >= day(-365)).reduce((a, l) => a + l.days, 0)
+
+/** Illustrative leave balances in days: accrual by service and hours, less leave taken in the last year. */
+export const balances = (s: State, e: Employee) => {
+  if (e.type === 'Casual') return { annual: 0, personal: 0, lsl: 0, pendingAnnual: 0 }
+  const years = Math.max(0, daysBetween(e.start, day(0)) / 365)
+  const f = fte(e)
+  const annual = Math.round((Math.min(years, 1.75) * 20 * f - TAKEN(s, e.id, 'Annual leave')) * 10) / 10
+  const personal = Math.round((Math.min(years, 1.5) * 10 * f - TAKEN(s, e.id, 'Personal leave')) * 10) / 10
+  const lsl = years >= 7 ? Math.round((years / 60) * 52 * 5 * f) / 5 : 0
+  const pendingAnnual = s.leave.filter((l) => l.employeeId === e.id && l.kind === 'Annual leave' && l.status === 'Pending').reduce((a, l) => a + l.days, 0)
+  return { annual, personal, lsl, pendingAnnual }
+}

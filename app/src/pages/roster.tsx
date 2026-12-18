@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { AlertTriangle, ChevronLeft, ChevronRight, Plus, Send, ShieldAlert, Thermometer, Settings2 } from 'lucide-react'
+import { AlertTriangle, ChevronLeft, ChevronRight, Copy, Download, Plus, Send, ShieldAlert, Thermometer, Settings2 } from 'lucide-react'
 import { active, eligibility, emp, loc, posOf, shiftCost, shiftHours, type Issue } from '../domain'
-import { addDays, day, fmt, money, stamp, sum, uid } from '../lib'
+import { addDays, day, downloadText, fmt, money, stamp, sum, toCsv, uid } from '../lib'
 import { locations, PERSONAS, ROSTER_WEEK } from '../seed'
-import { getS, update, useS, useUi } from '../store'
+import { getS, notify, update, useS, useUi } from '../store'
 import type { Rules, Shift } from '../types'
 import { Avatar, Badge, Bar, Btn, Callout, Card, closeModal, cx, Empty, Field, Grid, IconBtn, openModal, PageHead, Select, Table, Who } from '../ui'
 import { requestLeave } from '../actions'
@@ -30,10 +30,26 @@ function Planner() {
   const unpublished = shifts.filter((x) => !x.published).length
   const open = shifts.filter((x) => !x.employeeId)
   const cell = (empId: string | undefined, d: string) => shifts.filter((x) => x.date === d && x.employeeId === empId)
+  const dropProps = (date: string, employeeId?: string) => ({
+    onDragOver: (ev: React.DragEvent) => { if (ev.dataTransfer.types.includes('text/shift')) { ev.preventDefault(); ev.currentTarget.classList.add('bg-brand-50') } },
+    onDragLeave: (ev: React.DragEvent) => ev.currentTarget.classList.remove('bg-brand-50'),
+    onDrop: (ev: React.DragEvent) => {
+      ev.preventDefault(); ev.currentTarget.classList.remove('bg-brand-50')
+      const id = ev.dataTransfer.getData('text/shift'); const sh = s.shifts.find((x) => x.id === id)
+      if (!sh || (sh.date === date && sh.employeeId === employeeId)) return
+      const who = emp(s, employeeId)
+      const issues = who ? eligibility(s, who, { ...sh, date }) : []
+      const block = issues.find((i) => i.level === 'block')
+      if (block) return notify(`Can’t move: ${block.text}`)
+      update((d) => { const x = d.shifts.find((y) => y.id === id)!; x.date = date; x.employeeId = employeeId; x.published = false }, { action: 'Moved shift', target: who?.name ?? 'Open shifts', detail: `${fmt(sh.date)} → ${fmt(date)}` }, `Shift moved${who ? ` to ${who.name}` : ' to open shifts'}${issues.length ? ` (${issues.length} warning${issues.length > 1 ? 's' : ''})` : ''}`)
+    },
+  })
   return (
     <>
       <PageHead title="Roster" sub="Costs and rule checks update as you build. Overtime, weekend and evening penalties and casual loading are included in each estimate.">
         {role === 'hr' && <Btn onClick={() => openModal('Roster rules', <RulesForm />)}><Settings2 size={15} /> Rules</Btn>}
+        <Btn onClick={() => { const prev = s.shifts.filter((x) => x.locationId === site && x.date >= addDays(ws, -7) && x.date < ws); if (!prev.length) return notify('Last week has no shifts to copy.'); update((d) => { prev.forEach((x) => { const date = addDays(x.date, 7); if (!d.shifts.some((y) => y.locationId === site && y.date === date && y.employeeId === x.employeeId && y.start === x.start)) d.shifts.push({ ...x, id: uid('sh'), date, published: false }) }) }, { action: 'Copied last week’s roster', target: loc(site)?.name, detail: `${prev.length} shifts` }, `Copied ${prev.length} shifts from last week as drafts`) }}><Copy size={15} /> Copy last week</Btn>
+        <Btn onClick={() => downloadText(`roster-${site}-${ws}.csv`, toCsv([['Date', 'Start', 'End', 'Break', 'Employee', 'Site', 'Published', 'Est. cost'], ...shifts.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start)).map((x) => [x.date, x.start, x.end, x.breakMins, emp(s, x.employeeId)?.name ?? 'OPEN', loc(x.locationId)?.name, x.published ? 'Yes' : 'No', shiftCost(s, x, emp(s, x.employeeId)).total.toFixed(2)])]), 'text/csv')}><Download size={15} /> Export CSV</Btn>
         <Btn kind="primary" disabled={!unpublished} onClick={() => update((d) => { d.shifts.forEach((x) => { if (x.locationId === site && dates.includes(x.date)) x.published = true }); d.notices.unshift({ id: uid('no'), at: stamp(), to: 'employee', text: 'Your roster for the week has been published.', page: 'roster' }) }, { action: 'Published roster', target: loc(site)?.name }, 'Roster published. Staff were notified.')}><Send size={15} /> Publish{unpublished ? ` (${unpublished})` : ''}</Btn>
       </PageHead>
       <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -56,13 +72,13 @@ function Planner() {
             <tbody>
               <tr className="bg-amber-50/40">
                 <td><b>Open shifts</b></td>
-                {dates.map((d) => <td key={d} className="align-top">{cell(undefined, d).map((x) => <Chip key={x.id} sh={x} />)}<AddCell site={site} date={d} /></td>)}
+                {dates.map((d) => <td key={d} className="align-top" {...dropProps(d)}>{cell(undefined, d).map((x) => <Chip key={x.id} sh={x} />)}<AddCell site={site} date={d} /></td>)}
                 <td />
               </tr>
               {staff.map((e) => (
                 <tr key={e.id}>
                   <td><Who id={e.id} sub={`${e.type} · ${e.contracted}h`} size={30} /></td>
-                  {dates.map((d) => <td key={d} className="align-top">{cell(e.id, d).map((x) => <Chip key={x.id} sh={x} />)}<AddCell site={site} date={d} employeeId={e.id} /></td>)}
+                  {dates.map((d) => <td key={d} className="align-top" {...dropProps(d, e.id)}>{cell(e.id, d).map((x) => <Chip key={x.id} sh={x} />)}<AddCell site={site} date={d} employeeId={e.id} /></td>)}
                   <td className="text-[12.5px]">{sum(shifts.filter((x) => x.employeeId === e.id).map(shiftHours)).toFixed(1)}h</td>
                 </tr>
               ))}
@@ -81,7 +97,7 @@ function Chip({ sh }: { sh: Shift }) {
   const c = shiftCost(s, sh, e)
   const block = issues.some((i) => i.level === 'block')
   return (
-    <button type="button" onClick={() => openModal(e ? 'Edit shift' : 'Fill open shift', <ShiftEditor sh={sh} />, true)}
+    <button type="button" draggable data-shift={sh.id} onDragStart={(ev) => { ev.dataTransfer.setData('text/shift', sh.id); ev.dataTransfer.effectAllowed = 'move' }} onClick={() => openModal(e ? 'Edit shift' : 'Fill open shift', <ShiftEditor sh={sh} />, true)}
       className={cx('w-full mb-1 rounded-lg px-2 py-1.5 text-left text-[12px] border', !e ? 'bg-amber-50 border-amber-200' : block ? 'bg-rose-50 border-rose-200' : issues.length ? 'bg-amber-50/60 border-amber-100' : 'bg-brand-50 border-brand-100', !sh.published && 'border-dashed')}>
       <div className="font-semibold flex items-center gap-1 whitespace-nowrap">{sh.start}–{sh.end}{issues.length > 0 && <AlertTriangle size={12} className={block ? 'text-rose-600' : 'text-amber-600'} />}</div>
       <div className="text-muted">{e ? money(c.total) : sh.needs ? `Needs ${sh.needs}` : 'Unfilled'}</div>

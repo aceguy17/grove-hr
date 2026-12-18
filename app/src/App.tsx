@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import {
   Bell, BookOpen, BriefcaseBusiness, CalendarClock, ChartNoAxesCombined, Clock, Compass, GitBranch, HeartHandshake, Inbox, LayoutDashboard,
   Menu, Network, RotateCcw, Search, ShieldCheck, Sparkles, Target, TrendingUp, UserRound, UserRoundPlus, Users, Wallet, Settings2, BadgeCheck, X,
+  CalendarDays, Palmtree, FolderOpen, Scale, LogOut, Receipt, Laptop, LifeBuoy, DoorOpen, Megaphone,
 } from 'lucide-react'
 import { go, ROLE_LABEL, useS, useStore, useUi } from './store'
 import { PERSONAS } from './seed'
@@ -27,34 +28,51 @@ import Engage from './pages/engage'
 import Insights from './pages/insights'
 import Admin from './pages/admin'
 import Tour from './pages/tour'
+import { CalendarPage, Leave } from './pages/leave'
+import Documents from './pages/documents'
+import { Offboarding, Relations } from './pages/relations'
+import { Assets, Expenses, HelpDesk, Visitors } from './pages/ops'
+import { FeedPage } from './pages/hub'
 
-type NavItem = { id: string; label: string; icon: ReactNode; roles: Role[]; page: () => ReactNode }
+type NavItem = { id: string; label: string; icon: ReactNode; roles: Role[]; page: () => ReactNode; module?: string }
 const ALL: Role[] = ['employee', 'manager', 'hr', 'payroll']
 
 export const NAV: { group: string; items: NavItem[] }[] = [
   { group: 'Workspace', items: [
     { id: 'home', label: 'Home', icon: <LayoutDashboard size={18} />, roles: ALL, page: () => <Home /> },
+    { id: 'feed', label: 'Company feed', icon: <Megaphone size={18} />, roles: ALL, page: () => <FeedPage /> },
     { id: 'me', label: 'My profile', icon: <UserRound size={18} />, roles: ALL, page: () => <Profile self /> },
     { id: 'people', label: 'People', icon: <Users size={18} />, roles: ['manager', 'hr', 'payroll'], page: () => <Directory /> },
     { id: 'org', label: 'Org chart', icon: <Network size={18} />, roles: ['manager', 'hr'], page: () => <Org /> },
     { id: 'approvals', label: 'Approvals', icon: <Inbox size={18} />, roles: ['manager', 'hr', 'payroll'], page: () => <Approvals /> },
+    { id: 'leave', label: 'Leave', icon: <Palmtree size={18} />, roles: ALL, page: () => <Leave /> },
+    { id: 'calendar', label: 'Calendar', icon: <CalendarDays size={18} />, roles: ALL, page: () => <CalendarPage /> },
+    { id: 'documents', label: 'Documents', icon: <FolderOpen size={18} />, roles: ALL, page: () => <Documents /> },
   ] },
   { group: 'Hire', items: [
-    { id: 'recruit', label: 'Recruitment', icon: <BriefcaseBusiness size={18} />, roles: ['manager', 'hr'], page: () => <Recruitment /> },
+    { id: 'recruit', label: 'Recruitment', icon: <BriefcaseBusiness size={18} />, roles: ['manager', 'hr'], page: () => <Recruitment />, module: 'recruitment' },
     { id: 'onboarding', label: 'Onboarding', icon: <UserRoundPlus size={18} />, roles: ['manager', 'hr'], page: () => <OnboardingPage /> },
     { id: 'compliance', label: 'Compliance', icon: <BadgeCheck size={18} />, roles: ['manager', 'hr'], page: () => <Compliance /> },
+    { id: 'relations', label: 'Employee relations', icon: <Scale size={18} />, roles: ['manager', 'hr'], page: () => <Relations /> },
+    { id: 'offboarding', label: 'Offboarding', icon: <LogOut size={18} />, roles: ALL, page: () => <Offboarding /> },
   ] },
   { group: 'Schedule & pay', items: [
-    { id: 'roster', label: 'Roster', icon: <CalendarClock size={18} />, roles: ALL, page: () => <Roster /> },
+    { id: 'roster', label: 'Roster', icon: <CalendarClock size={18} />, roles: ALL, page: () => <Roster />, module: 'scheduler' },
     { id: 'time', label: 'Timesheets', icon: <Clock size={18} />, roles: ['employee', 'manager', 'hr', 'payroll'], page: () => <Timesheets /> },
-    { id: 'payroll', label: 'Payroll', icon: <Wallet size={18} />, roles: ['hr', 'payroll'], page: () => <Payroll /> },
+    { id: 'payroll', label: 'Payroll', icon: <Wallet size={18} />, roles: ['hr', 'payroll'], page: () => <Payroll />, module: 'payroll' },
   ] },
   { group: 'Develop', items: [
-    { id: 'performance', label: 'Performance', icon: <Target size={18} />, roles: ALL, page: () => <Performance /> },
-    { id: 'pay', label: 'Pay reviews', icon: <TrendingUp size={18} />, roles: ['manager', 'hr'], page: () => <Remuneration /> },
-    { id: 'careers', label: 'Careers & succession', icon: <GitBranch size={18} />, roles: ALL, page: () => <Careers /> },
-    { id: 'learning', label: 'Learning', icon: <BookOpen size={18} />, roles: ALL, page: () => <Learning /> },
+    { id: 'performance', label: 'Performance', icon: <Target size={18} />, roles: ALL, page: () => <Performance />, module: 'performance' },
+    { id: 'pay', label: 'Pay reviews', icon: <TrendingUp size={18} />, roles: ['manager', 'hr'], page: () => <Remuneration />, module: 'performance' },
+    { id: 'careers', label: 'Careers & succession', icon: <GitBranch size={18} />, roles: ALL, page: () => <Careers />, module: 'performance' },
+    { id: 'learning', label: 'Learning', icon: <BookOpen size={18} />, roles: ALL, page: () => <Learning />, module: 'learning' },
     { id: 'engage', label: 'Engagement', icon: <HeartHandshake size={18} />, roles: ALL, page: () => <Engage /> },
+  ] },
+  { group: 'Operations', items: [
+    { id: 'expenses', label: 'Expenses', icon: <Receipt size={18} />, roles: ALL, page: () => <Expenses />, module: 'operations' },
+    { id: 'assets', label: 'Assets', icon: <Laptop size={18} />, roles: ALL, page: () => <Assets />, module: 'operations' },
+    { id: 'helpdesk', label: 'Help desk', icon: <LifeBuoy size={18} />, roles: ALL, page: () => <HelpDesk />, module: 'operations' },
+    { id: 'visitors', label: 'Visitors', icon: <DoorOpen size={18} />, roles: ['manager', 'hr'], page: () => <Visitors />, module: 'operations' },
   ] },
   { group: 'Insight & control', items: [
     { id: 'insights', label: 'Insights', icon: <ChartNoAxesCombined size={18} />, roles: ['manager', 'hr', 'payroll'], page: () => <Insights /> },
@@ -64,6 +82,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
 ]
 
 const allItems = NAV.flatMap((g) => g.items)
+const shown = (i: NavItem, role: Role, mods: Record<string, boolean>) => i.roles.includes(role) && (!i.module || mods[i.module] !== false)
 
 function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { role, page } = useUi()
@@ -79,7 +98,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
         <IconBtn label="Close navigation" onClick={onClose} className="lg:hidden"><X size={18} /></IconBtn>
       </div>
       {NAV.map((g) => {
-        const items = g.items.filter((i) => i.roles.includes(role))
+        const items = g.items.filter((i) => shown(i, role, s.modules))
         if (!items.length) return null
         return (
           <div key={g.group}>
@@ -144,7 +163,7 @@ function SearchBox() {
   const { role } = useUi()
   const [q, setQ] = useState('')
   const people = visible(s, role).filter((e) => q && (e.name + ' ' + s.positions.find((p) => p.id === e.positionId)?.title).toLowerCase().includes(q.toLowerCase())).slice(0, 6)
-  const pages = allItems.filter((i) => i.roles.includes(role) && q && i.label.toLowerCase().includes(q.toLowerCase()))
+  const pages = allItems.filter((i) => shown(i, role, s.modules) && q && i.label.toLowerCase().includes(q.toLowerCase()))
   return (
     <div className="space-y-3">
       <input autoFocus placeholder="Search people and pages" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -177,7 +196,7 @@ export default function App() {
   const s = useS()
   const [open, setOpen] = useState(false)
   const item = allItems.find((i) => i.id === page)
-  const allowed = page === 'profile' || (item && item.roles.includes(role))
+  const allowed = page === 'profile' || (item && shown(item, role, s.modules))
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openModal('Search', <SearchBox />) }
@@ -211,8 +230,8 @@ export default function App() {
           {allowed ? (page === 'profile' ? <Profile /> : item!.page()) : (
             <div className="rounded-2xl border border-line bg-white p-10 text-center">
               <ShieldCheck className="mx-auto text-muted" />
-              <h2 className="mt-3">{ROLE_LABEL[role]}s can’t open this page</h2>
-              <p className="text-muted mt-1">Access is controlled by role. Switch role at the top right to explore it.</p>
+              <h2 className="mt-3">{item?.module && s.modules[item.module] === false ? 'This module is switched off' : `${ROLE_LABEL[role]}s can’t open this page`}</h2>
+              <p className="text-muted mt-1">{item?.module && s.modules[item.module] === false ? 'An HR administrator can turn it on under Administration, Plan & modules.' : 'Access is controlled by role. Switch role at the top right to explore it.'}</p>
               <Btn className="mt-4" onClick={() => go('home')}>Go home</Btn>
             </div>
           )}

@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { ChevronRight, MessageSquarePlus, Plus, RotateCcw, Settings2 } from 'lucide-react'
+import { Bell, ChevronRight, MessageSquarePlus, Plus, RotateCcw, Settings2 } from 'lucide-react'
 import { emp, managerOf, teamOf, active } from '../domain'
-import { day, fmtLong, uid } from '../lib'
+import { day, fmtLong, stamp, uid } from '../lib'
+import { AdHocReview } from './hub'
 import { PERSONAS } from '../seed'
 import { update, useS, useUi } from '../store'
 import type { Review } from '../types'
@@ -21,6 +22,8 @@ export default function Performance() {
   return (
     <>
       <PageHead title="Performance" sub={`${s.cycle.name} · ${s.cycle.timing.toLowerCase()} · ${s.cycle.method.toLowerCase()} overall rating`}>
+        {(role === 'hr' || role === 'manager') && <Btn onClick={() => { const late = live.filter((x) => x.stage < 4); update((d) => { d.notices.unshift({ id: uid('no'), at: stamp(), to: 'employee', text: 'Reminder: your performance review has steps waiting for you.', page: 'performance' }); d.notices.unshift({ id: uid('no'), at: stamp(), to: 'manager', text: `Reminder: ${late.length} reviews are not yet complete.`, page: 'performance' }) }, { action: 'Sent review reminders', detail: `${late.length} reviews` }, `Reminders sent for ${late.length} open reviews`) }}><Bell size={15} /> Send reminders</Btn>}
+        {(role === 'hr' || role === 'manager') && <Btn onClick={() => openModal('Start an ad hoc review', <AdHocReview />)}><Plus size={15} /> Ad hoc review</Btn>}
         {role === 'hr' && <Btn onClick={() => openModal('Review cycle settings', <CycleForm />)}><Settings2 size={15} /> Cycle settings</Btn>}
       </PageHead>
       <Grid cols={2} className="mb-4">

@@ -6,6 +6,8 @@ import { day, downloadText, fmt, fmtLong, money, toCsv, uid } from '../lib'
 import { locations, PERSONAS } from '../seed'
 import { go, getS, notify, update, useS, useUi } from '../store'
 import type { Employee, EmploymentType } from '../types'
+import { Payslips } from './hub'
+import { LeaveBalances } from './leave'
 import { Avatar, Badge, Btn, Callout, Card, closeModal, Field, Form, Grid, openModal, PageHead, Select, Status, Table, Tabs, Who } from '../ui'
 
 export function Directory() {
@@ -212,7 +214,10 @@ export function Profile({ self = false }: { self?: boolean }) {
         </div>
       </div>
       {pending.length > 0 && <Callout tone="warn" className="mb-4">{pending.length} change{pending.length > 1 ? 's' : ''} waiting for verification: {pending.map((c) => c.label).join(', ')}.</Callout>}
-      <Tabs tabs={['Overview', 'Employment', 'Credentials', 'Learning', 'Pay', 'Access']} value={tab} onChange={setTab} />
+      <Tabs tabs={['Overview', 'Employment', 'Credentials', 'Learning', 'Pay', ...(seePay && s.modules.payroll ? ['Payslips'] : []), 'Leave', 'Documents', 'Access']} value={tab} onChange={setTab} />
+      {tab === 'Payslips' && <Payslips employeeId={e.id} />}
+      {tab === 'Leave' && <LeaveBalances employeeId={e.id} />}
+      {tab === 'Documents' && <Card pad={false}><Table head={['Document', 'Type', 'Expires', 'Updated']} rows={s.docs.filter((d) => d.employeeId === e.id).map((d) => [d.title, d.kind ?? d.folder, d.expires ? fmtLong(d.expires) : '—', fmt(d.updated)])} empty="No documents on file." /></Card>}
       {tab === 'Overview' && (
         <Grid cols={2}>
           <Card title="Personal details">

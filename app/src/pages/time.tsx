@@ -5,13 +5,25 @@ import { day, fmt, fmtStamp, stamp, uid } from '../lib'
 import { PERSONAS } from '../seed'
 import { getS, update, useS, useUi } from '../store'
 import type { Timesheet } from '../types'
-import { Badge, Btn, Callout, Card, closeModal, cx, Field, Form, Grid, openModal, PageHead, Stat, Status, Table, Who } from '../ui'
+import { Badge, Btn, Callout, Card, closeModal, cx, Field, Form, Grid, openModal, PageHead, Stat, Status, Table, Tabs, Who } from '../ui'
+import { LiveAttendance } from './hub'
 
 export default function Timesheets() {
+  const { role } = useUi()
+  const [view, setView] = useState('Timesheets')
+  if (role === 'employee') return <MyTime />
+  return (
+    <>
+      <Tabs tabs={['Timesheets', 'Live attendance']} value={view} onChange={setView} />
+      {view === 'Timesheets' ? <Sheets /> : <><PageHead title="Live attendance" sub="Who is clocked in right now, how they clocked in (kiosk, geofenced mobile, photo, web or biometric reader) and which project their time is going to." /><LiveAttendance /></>}
+    </>
+  )
+}
+
+function Sheets() {
   const s = useS()
   const { role } = useUi()
   const [onlyEx, setOnlyEx] = useState(false)
-  if (role === 'employee') return <MyTime />
   const team = new Set(teamOf(s, PERSONAS.manager).map((e) => e.id))
   const all = s.timesheets.filter((t) => role !== 'manager' || team.has(t.employeeId)).sort((a, b) => b.date.localeCompare(a.date))
   const list = all.filter((t) => !onlyEx || Math.abs(timesheetVariance(t)) >= 0.25)

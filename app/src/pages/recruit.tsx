@@ -6,6 +6,7 @@ import { day, daysBetween, fmt, fmtLong, money, stamp, uid } from '../lib'
 import { getS, go, update, useS, useUi } from '../store'
 import type { State } from '../seed'
 import type { Candidate, Stage } from '../types'
+import { CareersPortal, Interviews } from './hub'
 import { AiTag, Badge, Bar, Btn, Callout, Card, closeModal, Columns, Field, Form, Grid, HBars, openModal, PageHead, Select, Stat, Status, Table, Tabs } from '../ui'
 
 const PIPE: Stage[] = ['Applied', 'Shortlisted', 'Interview', 'Checks', 'Offer', 'Hired']
@@ -19,7 +20,7 @@ function logAi(d: State, feature: string, suggestion: string) {
 
 export default function Recruitment() {
   const s = useS()
-  const [tab, setTab] = useState<'Pipeline' | 'Vacancies' | 'Talent pools' | 'Reports'>('Pipeline')
+  const [tab, setTab] = useState<'Pipeline' | 'Interviews' | 'Vacancies' | 'Careers portal' | 'Talent pools' | 'Reports'>('Pipeline')
   const open = s.vacancies.filter((v) => v.status === 'Open')
   const [vid, setVid] = useState(open[0]?.id ?? s.vacancies[0].id)
   const v = s.vacancies.find((x) => x.id === vid)!
@@ -29,7 +30,9 @@ export default function Recruitment() {
         <Btn onClick={() => openModal('Add candidate', <AddCandidate vacancyId={vid} />)}><Plus size={15} /> Add candidate</Btn>
         <Btn kind="primary" onClick={() => openModal('New vacancy', <NewVacancy onDone={setVid} />, true)}><Plus size={15} /> New vacancy</Btn>
       </PageHead>
-      <Tabs tabs={['Pipeline', 'Vacancies', 'Talent pools', 'Reports'] as const} value={tab} onChange={setTab} />
+      <Tabs tabs={['Pipeline', 'Interviews', 'Vacancies', 'Careers portal', 'Talent pools', 'Reports'] as const} value={tab} onChange={setTab} />
+      {tab === 'Interviews' && <Interviews />}
+      {tab === 'Careers portal' && <CareersPortal />}
       {tab === 'Pipeline' && (
         <>
           <div className="flex flex-wrap items-center gap-3 mb-4">

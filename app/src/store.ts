@@ -3,14 +3,14 @@ import { seed, PERSONAS, type State } from './seed'
 import { stamp, uid } from './lib'
 import type { Role } from './types'
 
-const KEY = 'grove-hr-demo-v2'
+const KEY = 'grove-hr-demo-v3'
 
 const load = (): State => {
   try {
     const raw = localStorage.getItem(KEY)
     if (raw) {
       const s = JSON.parse(raw)
-      if (s?.version === 2) return s
+      if (s?.version === 3) return s
     }
   } catch {
     /* fall back to the seed */

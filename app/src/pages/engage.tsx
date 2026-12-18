@@ -5,15 +5,18 @@ import { day, downloadText, fmt, toCsv, uid } from '../lib'
 import { DEPARTMENTS, locations, PERSONAS } from '../seed'
 import { update, useS, useUi } from '../store'
 import type { Survey } from '../types'
+import { BenefitsEnrol } from './hub'
 import { Avatar, Badge, Btn, Callout, Card, closeModal, Columns, Donut, Field, Form, Grid, HBars, openModal, PageHead, Select, Stat, Status, Table, Tabs, Who } from '../ui'
 
 export default function Engage() {
+  const s = useS()
   const { param } = useUi()
   const [tab, setTab] = useState<string>(param === 'wellbeing' ? 'Benefits & wellbeing' : 'Surveys')
   return (
     <>
       <PageHead title="Engagement" sub="Surveys, recognition, awards, benefits and confidential support. Each produces different information for the employer, so the visibility of each is stated where it’s collected." />
-      <Tabs tabs={['Surveys', 'Recognition', 'Awards', 'Benefits & wellbeing']} value={tab} onChange={setTab} />
+      <Tabs tabs={['Surveys', 'Recognition', 'Awards', ...(s.modules.benefits ? ['Benefits enrolment'] : []), 'Benefits & wellbeing']} value={tab} onChange={setTab} />
+      {tab === 'Benefits enrolment' && <BenefitsEnrol />}
       {tab === 'Surveys' && <Surveys />}
       {tab === 'Recognition' && <Recognition />}
       {tab === 'Awards' && <Awards />}

@@ -6,6 +6,7 @@ import { go, ROLE_LABEL, useS, useUi } from '../store'
 import { Btn, Card, Grid, Stat, Status, Who, Empty, Badge, openModal } from '../ui'
 import { pendingApprovals } from './approvals'
 import { LeaveForm } from './people'
+import { Feed } from './hub'
 
 function Hero({ name, children }: { name: string; children?: React.ReactNode }) {
   const { role } = useUi()
@@ -23,7 +24,15 @@ function Hero({ name, children }: { name: string; children?: React.ReactNode }) 
 
 export default function Home() {
   const { role } = useUi()
-  return role === 'employee' ? <EmployeeHome /> : role === 'manager' ? <ManagerHome /> : role === 'payroll' ? <PayrollHome /> : <HrHome />
+  return (
+    <>
+      {role === 'employee' ? <EmployeeHome /> : role === 'manager' ? <ManagerHome /> : role === 'payroll' ? <PayrollHome /> : <HrHome />}
+      <div className="mt-6 max-w-3xl">
+        <div className="flex items-center justify-between mb-2"><h2>Company feed</h2><Btn kind="link" onClick={() => go('feed')}>Open feed</Btn></div>
+        <Feed compact />
+      </div>
+    </>
+  )
 }
 
 function EmployeeHome() {

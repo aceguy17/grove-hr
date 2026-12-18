@@ -4,6 +4,7 @@ import { active, credStatus, emp, gaps } from '../domain'
 import { day, daysBetween, downloadText, fmtStamp, stamp, toCsv, uid } from '../lib'
 import { ROLE_LABEL, update, useS } from '../store'
 import type { AiLog, Role } from '../types'
+import { Catalogue, HrBudget, PlanModules } from './hub'
 import { AiTag, Badge, Btn, Callout, Card, closeModal, cx, Field, Form, Grid, openModal, PageHead, Select, Stat, Status, Table, Tabs } from '../ui'
 
 export default function Admin() {
@@ -11,7 +12,9 @@ export default function Admin() {
   return (
     <>
       <PageHead title="Administration" sub="AI controls, integrations, access, the audit trail and rollout tracking." />
-      <Tabs tabs={['AI', 'Integrations', 'Access & security', 'Audit log', 'Rollout']} value={tab} onChange={setTab} />
+      <Tabs tabs={['AI', 'Plan & modules', 'Integrations', 'Access & security', 'Audit log', 'HR budget', 'Rollout']} value={tab} onChange={setTab} />
+      {tab === 'Plan & modules' && <PlanModules />}
+      {tab === 'HR budget' && <HrBudget />}
       {tab === 'AI' && <Ai />}
       {tab === 'Integrations' && <Integrations />}
       {tab === 'Access & security' && <Access />}
@@ -89,6 +92,7 @@ function Integrations() {
       <Card title="Environment" action={<label className="flex items-center gap-2 text-ink font-semibold"><input type="checkbox" checked={s.sandbox} onChange={() => update((d) => { d.sandbox = !d.sandbox }, { action: s.sandbox ? 'Left test environment' : 'Switched to test environment' })} /> Use test environment</label>}>
         <p className="text-[13px] text-muted">REST API with JSON, webhooks for events, administrator logs and a test environment for validating connections. Every integration needs an agreed field list and an owner.</p>
       </Card>
+      <Catalogue />
       <Card title="API keys" action={<Btn onClick={() => setKeys([...keys, { name: 'New integration', key: 'grv_' + (s.sandbox ? 'test' : 'live') + '_••••••••' + Math.random().toString(16).slice(2, 6), created: day(0), scopes: 'employees:read' }])}><KeyRound size={15} /> Create key</Btn>} pad={false}>
         <Table head={['Name', 'Key', 'Scopes', 'Created']} rows={keys.map((k) => [k.name, <code className="text-[12px]">{k.key}</code>, k.scopes, k.created])} />
       </Card>

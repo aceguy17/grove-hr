@@ -1,5 +1,6 @@
 // Fictional sample organisation used by the demo. Every person, company and partner is invented.
 import { addDays, day, stamp, weekStart } from './lib'
+import { extras } from './seed-extra'
 import type {
   AiLog, AuditEntry, Benchmark, Candidate, ChangeRequest, Correction, Course, Cycle, Delivery, Employee, Enrolment, Entity,
   FieldMap, Framework, Grade, LeaveRequest, Location, Nomination, Notice, Onboarding, PayRun, Position, Post, Proposal, Review,
@@ -426,7 +427,8 @@ export const seed = () => {
   const positions = seedPositions()
   const employees = seedEmployees().map((e) => ({ ...e, skills: skillSeed[e.id] ?? {} }))
   return {
-    version: 2,
+    version: 3,
+    ...extras(),
     positions,
     employees,
     changes: seedChanges(),

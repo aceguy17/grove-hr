@@ -5,15 +5,18 @@ import { day, downloadText, fmt, fmtStamp, money, stamp, sum, uid } from '../lib
 import { entities } from '../seed'
 import { update, useS, useUi } from '../store'
 import type { PayRun } from '../types'
+import { Payslips, PayComponents } from './hub'
 import { Badge, Btn, Callout, Card, closeModal, Grid, openModal, PageHead, Select, Stat, Status, Table, Tabs, Who } from '../ui'
 
 export default function Payroll() {
   const { param } = useUi()
-  const [tab, setTab] = useState<'Pay run' | 'Integration' | 'Field ownership' | 'History' | 'Engine'>(param === 'integration' ? 'Integration' : 'Pay run')
+  const [tab, setTab] = useState<'Pay run' | 'Payslips' | 'Pay components' | 'Integration' | 'Field ownership' | 'History' | 'Engine'>(param === 'integration' ? 'Integration' : 'Pay run')
   return (
     <>
       <PageHead title="Payroll" sub="Grove holds the people data. A connected payroll engine calculates pay, tax, leave and super. This screen shows what moves between them and what needs a person." />
-      <Tabs tabs={['Pay run', 'Integration', 'Field ownership', 'History', 'Engine'] as const} value={tab} onChange={setTab} />
+      <Tabs tabs={['Pay run', 'Payslips', 'Pay components', 'Integration', 'Field ownership', 'History', 'Engine'] as const} value={tab} onChange={setTab} />
+      {tab === 'Payslips' && <SlipBrowser />}
+      {tab === 'Pay components' && <PayComponents />}
       {tab === 'Pay run' && <PayRunPrep />}
       {tab === 'Integration' && <Integration />}
       {tab === 'Field ownership' && <Mapping />}
@@ -166,5 +169,16 @@ function Engine() {
         ]} />
       </Card>
     </Grid>
+  )
+}
+
+function SlipBrowser() {
+  const s = useS()
+  const [id, setId] = useState('e-mia')
+  return (
+    <>
+      <div className="w-64 mb-3"><Select value={id} onChange={setId} options={active(s).map((e) => [e.id, e.name])} /></div>
+      <Payslips key={id} employeeId={id} />
+    </>
   )
 }
