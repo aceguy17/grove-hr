@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import {
   Bell, BookOpen, BriefcaseBusiness, CalendarClock, ChartNoAxesCombined, Clock, Compass, GitBranch, HeartHandshake, Inbox, LayoutDashboard,
   Menu, Network, RotateCcw, Search, ShieldCheck, Sparkles, Target, TrendingUp, UserRound, UserRoundPlus, Users, Wallet, Settings2, BadgeCheck, X,
-  CalendarDays, Palmtree, FolderOpen, Scale, LogOut, Receipt, Laptop, LifeBuoy, DoorOpen, Megaphone,
+  Sun, Moon, CalendarDays, Palmtree, FolderOpen, Scale, LogOut, Receipt, Laptop, LifeBuoy, DoorOpen, Megaphone,
 } from 'lucide-react'
 import { go, ROLE_LABEL, useS, useStore, useUi } from './store'
 import { PERSONAS } from './seed'
@@ -139,6 +139,29 @@ function DemoSettings() {
   )
 }
 
+function ThemeSwitch() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
+  const toggle = () => {
+    const next = !dark
+    const root = document.documentElement
+    root.classList.add('theming')
+    root.classList.toggle('dark', next)
+    try { localStorage.setItem('grove-theme', next ? 'dark' : 'light') } catch { /* private mode */ }
+    setTimeout(() => root.classList.remove('theming'), 300)
+    setDark(next)
+  }
+  return (
+    <button type="button" role="switch" aria-checked={dark} aria-label="Dark mode" title={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggle}
+      className="relative inline-flex h-8 w-[60px] shrink-0 items-center rounded-full border border-line bg-slate-100 px-1">
+      <Sun size={14} className="absolute left-2 text-amber-500" />
+      <Moon size={14} className="absolute right-2 text-slate-400" />
+      <span className={cx('relative z-10 h-6 w-6 rounded-full bg-white shadow transition-transform flex items-center justify-center', dark && 'translate-x-[26px]')}>
+        {dark ? <Moon size={13} className="text-brand-700" /> : <Sun size={13} className="text-amber-500" />}
+      </span>
+    </button>
+  )
+}
+
 function RoleSwitcher() {
   const { role } = useUi()
   const s = useS()
@@ -223,6 +246,7 @@ export default function App() {
               <Bell size={19} />
               {unread > 0 && <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500" />}
             </button>
+            <ThemeSwitch />
             <RoleSwitcher />
           </div>
         </header>

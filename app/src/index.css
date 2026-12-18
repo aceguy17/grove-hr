@@ -42,3 +42,66 @@
 .scroll-x { overflow-x: auto; }
 .fade-in { animation: fade .18s ease-out; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+
+/* ------------------------------ Dark mode ------------------------------ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html.dark {
+  color-scheme: dark;
+  --color-ink: #e7e9f3;
+  --color-muted: #9aa3b9;
+  --color-line: #283048;
+  --color-canvas: #0d111d;
+  --color-brand-50: #1d1b3b;
+  --color-brand-100: #29264f;
+  --color-brand-200: #3a3672;
+  --color-brand-300: #524da0;
+  --color-brand-400: #7a74f0;
+  --color-brand-700: #b9b4ff;
+  --color-brand-800: #d4d1ff;
+  --color-slate-50: #161b2b;
+  --color-slate-100: #1d2335;
+  --color-slate-200: #2a3148;
+  --color-slate-300: #3b4460;
+  --color-slate-400: #7f88a0;
+  --color-slate-600: #b5bccd;
+  --color-slate-700: #cbd1df;
+  --color-emerald-50: #0f2620;
+  --color-emerald-100: #12362a;
+  --color-emerald-300: #1f6b50;
+  --color-emerald-600: #34d399;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #d1fae5;
+  --color-amber-50: #2a2110;
+  --color-amber-100: #3a2c11;
+  --color-amber-200: #5a4517;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-rose-50: #2c1419;
+  --color-rose-100: #3d1820;
+  --color-rose-200: #5b2330;
+  --color-rose-300: #8a3346;
+  --color-rose-600: #fb7185;
+  --color-rose-700: #fda4af;
+  --color-red-50: #2c1416;
+  --color-red-700: #fca5a5;
+  --color-sky-50: #0e2132;
+  --color-sky-700: #7dd3fc;
+  --color-sky-900: #e0f2fe;
+  --color-fuchsia-50: #2a1430;
+}
+html.dark .bg-white, html.dark dialog { background-color: #151a2a; color: var(--color-ink); }
+html.dark .bg-white\/90 { background-color: rgb(21 26 42 / .9); }
+html.dark input, html.dark select, html.dark textarea { background-color: #101524; color: var(--color-ink); }
+html.dark th { background-color: #121727; }
+html.dark tbody tr:hover { background-color: #181e30; }
+html.dark .hero { background-image: linear-gradient(to bottom right, #2b2766, #3a2346, #3d2c1c); }
+html.dark .hero svg path:first-of-type { fill: #3b3680; }
+html.dark .hero svg path:nth-of-type(2) { fill: #2c2870; }
+html.dark svg [fill='#eeedff'] { fill: #24214a; }
+html.dark dialog::backdrop { background: rgb(0 0 0 / .6); }
+html.dark kbd { background-color: #151a2a; }
+html.theming, html.theming * { transition: background-color .25s, color .25s, border-color .25s !important; }

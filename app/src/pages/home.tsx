@@ -11,7 +11,7 @@ import { Feed } from './hub'
 function Hero({ name, children }: { name: string; children?: React.ReactNode }) {
   const { role } = useUi()
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#c9c6ff] via-[#f3d9f0] to-[#ffe0b8] px-7 py-7 mb-6">
+    <div className="hero relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#c9c6ff] via-[#f3d9f0] to-[#ffe0b8] px-7 py-7 mb-6">
       <svg className="absolute right-0 bottom-0 h-full opacity-70" viewBox="0 0 400 160" aria-hidden="true"><path d="M0 160 L80 90 L130 120 L210 50 L280 110 L330 80 L400 120 V160Z" fill="#9d97e6" /><path d="M120 160 L200 100 L260 130 L340 70 L400 100 V160Z" fill="#6f69d2" /><circle cx="300" cy="40" r="22" fill="#fff6d8" /></svg>
       <div className="relative">
         <p className="text-[12.5px] font-semibold text-brand-700">{fmt(day(0), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · {ROLE_LABEL[role]} view</p>

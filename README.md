@@ -41,6 +41,7 @@ Grove is an original HR and workforce platform demo for Australian employers wit
 | Live attendance | Who's working now, by kiosk, geofence, photo, web or biometric import; geofence radius, office IP allow list and project hours. Roster also copies last week, drags shifts between people and days, and exports CSV. |
 | Operations | Expense claims with receipts, approval and pay-out; asset register with issue, return and history; help desk tickets routed to HR, payroll, IT or facilities; visitor pre-registration and sign-in with an on-site list. |
 | Plan and modules | Add-on modules (payroll, rostering, performance, benefits, recruitment, letters, operations, learning) that hide their menu items when off, with a per-employee price estimate, an integrations catalogue and an optional HR budget. Recruitment adds a careers portal preview with screening questions and interview scheduling; Performance adds ad hoc reviews and reminders. |
+| Appearance | Light and dark mode switch in the top bar. It follows the device setting on first visit and remembers your choice. |
 | Administration | AI master and per-feature switches (everything still works with AI off), AI audit log comparing suggestions with final versions, admin assistant, API keys, webhooks and delivery retries, test environment, role permission matrix, SSO and MFA settings, full audit log, and a 60-day rollout tracker with before-and-after measures. |
 
 ## Simulation limits
