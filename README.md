@@ -1,5 +1,7 @@
 # Grove HR demo
 
+**Marketing website:** [aceguy17.github.io/grove-hr/site/](https://aceguy17.github.io/grove-hr/site/) (static HTML and CSS in [`site/`](site/), with screenshots taken from this demo).
+
 [Launch Grove](https://aceguy17.github.io/grove-hr/) or open `index.html` in a recent browser. The whole demo is one offline page: no server, no sign-in and no external calls. Every person, company and partner in it is fictional. Changes are saved in your browser only; use **Demo settings → Reset** to start again.
 
 Grove is an original HR and workforce platform demo for Australian employers with 100 to 5,000 staff, multiple sites and a mix of salaried and shift workers.

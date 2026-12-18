@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing | Grove</title>
+<meta name="description" content="Grove pricing per employee per month in Australian dollars: Core, Workforce, Complete and Enterprise plans.">
+<meta property="og:title" content="Pricing | Grove">
+<meta property="og:description" content="Grove pricing per employee per month in Australian dollars: Core, Workforce, Complete and Enterprise plans.">
+<meta name="theme-color" content="#5048d9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill='%23524be2' d='M2 24Q2 5 19 2q3 15-17 22M6 30Q11 14 32 12 32 33 6 30'/%3E%3Cpath fill='%239486ff' d='M22 9Q22 2 30 1q1 8-8 8'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/inter.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="index.html" aria-label="Grove home"><svg width="28" height="29" viewBox="0 0 34 34" aria-hidden="true"><path fill="#524be2" d="M2 24Q2 5 19 2q3 15-17 22M6 30Q11 14 32 12 32 33 6 30"/><path fill="#9486ff" d="M22 9Q22 2 30 1q1 8-8 8"/></svg>Grove</a>
+    <div class="nav-links"><a href="index.html">Product</a><a href="features.html">Features</a><a href="pricing.html" aria-current="page">Pricing</a><a href="index.html#security">Security</a></div>
+    <div class="nav-cta"><a class="btn btn-ghost btn-sm" href="../">Try the live demo</a><a class="btn btn-primary btn-sm" href="demo.html">Book a demo</a></div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </nav>
+</header>
+<main id="main">
+<section class="hero" style="padding-bottom:40px"><div class="wrap center">
+<span class="eyebrow">Pricing</span><h1>Simple pricing that <span>grows with you</span></h1>
+<p class="lead">Pay per employee per month, in Australian dollars. Every plan includes onboarding support, SSO and Australian hosting.</p>
+</div></section>
+<section style="padding-top:20px"><div class="wrap center">
+  <div class="toggle"><span>Monthly</span><button class="switch" role="switch" aria-checked="false" aria-label="Bill annually"></button><span>Annually</span><span class="save">Save 15%</span></div>
+  <div class="grid g4" style="align-items:stretch">
+    <div class="card plan"><h3>Core</h3><p>HR records and self-service for growing teams.</p><p class="price">$<span data-monthly="6" data-annual="5.10">6</span><small> per employee / month</small></p><ul><li>Employee records and org chart</li><li>Self-service and approvals</li><li>Leave and documents</li><li>Basic insights</li></ul><a class="btn btn-ghost" href="demo.html">Get started</a></div>
+    <div class="card plan popular"><span class="badge">Most popular</span><h3>Workforce</h3><p>Hire, roster and pay frontline and office staff.</p><p class="price">$<span data-monthly="12" data-annual="10.20">12</span><small> per employee / month</small></p><ul><li>Everything in Core</li><li>Recruitment and onboarding</li><li>Rostering and timesheets</li><li>Payroll integration</li><li>Expenses and assets</li></ul><a class="btn btn-primary" href="demo.html">Book a demo</a></div>
+    <div class="card plan"><h3>Complete</h3><p>The full platform, including talent and engagement.</p><p class="price">$<span data-monthly="18" data-annual="15.30">18</span><small> per employee / month</small></p><ul><li>Everything in Workforce</li><li>Pay reviews and benchmarks</li><li>Performance and succession</li><li>Learning and engagement</li><li>Dedicated success manager</li></ul><a class="btn btn-ghost" href="demo.html">Book a demo</a></div>
+    <div class="card plan"><h3>Enterprise</h3><p>Tailored for complex organisations.</p><p class="price">Let’s talk</p><p class="muted" style="font-size:14px;margin:6px 0 0">For 2,000+ employees or multiple entities</p><ul><li>Everything in Complete</li><li>Multiple entities and payrolls</li><li>Custom contract and SLA</li><li>Data residency review</li></ul><a class="btn btn-ghost" href="demo.html">Contact sales</a></div>
+  </div>
+  <p class="muted" style="font-size:14px;margin-top:20px">Prices exclude GST. Minimum of 25 employees. Annual prices shown per month, billed yearly.</p>
+</div></section>
+<section class="band"><div class="wrap"><div class="grid g2" style="align-items:center;gap:56px">
+  <div class="reveal"><span class="eyebrow">Estimate</span><h2>What would Grove cost you?</h2><p class="lead">Move the slider to your headcount and pick a plan. This is a monthly estimate before GST, on monthly billing.</p></div>
+  <div class="form-card reveal" id="estimator">
+    <div class="field"><label for="emp">Employees: <span data-count>250</span></label><input id="emp" type="range" min="25" max="5000" step="25" value="250" style="padding:0;border:0;accent-color:#5048d9"></div>
+    <div class="field"><label for="plan">Plan</label><select id="plan"><option value="6">Core, $6</option><option value="12" selected>Workforce, $12</option><option value="18">Complete, $18</option></select></div>
+    <p class="muted" style="margin:18px 0 4px">Estimated monthly cost</p><p class="price" data-out>$3,000</p>
+  </div>
+</div></div></section>
+<section><div class="wrap">
+  <div class="section-head center reveal"><span class="eyebrow">Compare plans</span><h2>What’s in each plan</h2></div>
+  <div class="table-scroll reveal"><table class="compare"><thead><tr><th>Feature</th><th>Core</th><th>Workforce</th><th>Complete</th><th>Enterprise</th></tr></thead><tbody><tr class="grp"><td colspan="5">HR Core</td></tr><tr><td>Employee records, positions and org chart</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Self-service with approvals</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Leave, calendar and documents</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Audit log and role-based access</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr class="grp"><td colspan="5">Hire</td></tr><tr><td>Recruitment and offers</td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Onboarding and compliance</td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr class="grp"><td colspan="5">Schedule and pay</td></tr><tr><td>Rostering, timesheets and clock-in</td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Payroll integration and pay runs</td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Expenses and assets</td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Pay reviews and benchmarks</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr class="grp"><td colspan="5">Develop and engage</td></tr><tr><td>Performance and 360 feedback</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Careers and succession</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Learning and SCORM</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Surveys, recognition and wellbeing</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr class="grp"><td colspan="5">Platform</td></tr><tr><td>Insights and report builder</td><td>Basic</td><td>Full</td><td>Full</td><td>Full</td></tr><tr><td>SSO and MFA</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Open API and webhooks</td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Dedicated success manager</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr><tr><td>Custom contract and data residency review</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="yes">✓</span></td></tr></tbody></table></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap"><div class="section-head center reveal"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2></div><div class="faq reveal"><details><summary>Is there a free trial?</summary><p>The live demo is open to everyone with no sign-up. It runs entirely in your browser with fictional data, so you can try every role. For a trial with your own data, book a demo and we will set one up.</p></details><details><summary>How is an employee counted?</summary><p>Anyone with an active employment record in the month, including casuals. People who have left and candidates are free.</p></details><details><summary>Can I start with HR Core and add modules later?</summary><p>Yes. Every plan uses the same employee record, so turning on a module later needs no migration.</p></details><details><summary>Does Grove calculate pay?</summary><p>Grove prepares and authorises pay runs and syncs with your payroll engine, producing STP, ABA and SuperStream outputs. Award interpretation stays with your payroll engine.</p></details><details><summary>Where is our data stored?</summary><p>Grove is designed for data held in Australia. Enterprise customers can request a data residency review.</p></details><details><summary>How long does rollout take?</summary><p>Most organisations go live with HR Core in a few weeks and follow a 60-day plan for the rest, tracked in Grove itself.</p></details><details><summary>Can we switch AI features off?</summary><p>Yes. One setting turns every AI feature off for the whole organisation, and you can turn it back on at any time.</p></details></div></div></section>
+<section><div class="wrap"><div class="cta reveal"><div><h2>Not sure which plan fits?</h2><p>Tell us about your organisation and we will walk you through Grove with your own scenarios.</p></div><div class="actions"><a class="btn btn-light" href="demo.html">Book a demo</a><a class="btn btn-outline-light" href="../">Try the live demo</a></div></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="index.html"><svg width="28" height="29" viewBox="0 0 34 34" aria-hidden="true"><path fill="#524be2" d="M2 24Q2 5 19 2q3 15-17 22M6 30Q11 14 32 12 32 33 6 30"/><path fill="#9486ff" d="M22 9Q22 2 30 1q1 8-8 8"/></svg>Grove</a>
+        <p style="margin-top:14px;max-width:320px">One place to hire, roster, pay and grow your people. Built for Australian employers with 100 to 5,000 staff.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="features.html#core">HR Core</a></li><li><a href="features.html#hire">Recruit &amp; onboard</a></li><li><a href="features.html#schedule">Roster &amp; time</a></li><li><a href="features.html#pay">Payroll &amp; pay reviews</a></li><li><a href="features.html#develop">Performance &amp; learning</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="../">Live demo</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="index.html#security">Security</a></li><li><a href="index.html#integrations">Integrations</a></li><li><a href="pricing.html#faq">FAQ</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="demo.html">Book a demo</a></li><li><a href="https://github.com/aceguy17/grove-hr">Source on GitHub</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="year">2026</span> Grove. A concept product: the demo, its people, customers and partners are fictional.</span><span>Made in Australia</span></div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
