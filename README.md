@@ -1,6 +1,6 @@
 # Grove HR demo
 
-**Marketing website:** [aceguy17.github.io/grove-hr/site/](https://aceguy17.github.io/grove-hr/site/) (static HTML and CSS in [`site/`](site/), with screenshots taken from this demo).
+**Marketing website:** [aceguy17.github.io/grove-hr/site/](https://aceguy17.github.io/grove-hr/site/) (static HTML and CSS in [`site/`](site/), with screenshots taken from this demo; the earlier indigo design is kept at [`site/classic/`](https://aceguy17.github.io/grove-hr/site/classic/)). Fonts: Inter and Fraunces (OFL).
 
 **Customer admin console:** [aceguy17.github.io/grove-hr/console/](https://aceguy17.github.io/grove-hr/console/) (Grove Control, the vendor back office for managing the companies that subscribe to Grove; see below).
 
