@@ -279,3 +279,18 @@ footer .logo svg path:first-child { fill: var(--ochre) !important; }
 .theme-fab button[aria-pressed="true"] { outline: 2px solid var(--ink); }
 @media (max-width: 600px) { .theme-fab span { display: none; } .theme-fab { padding: 6px; right: 12px; bottom: 12px; } }
 @media print { .theme-fab { display: none; } }
+
+/* Professional type: sans-serif headings everywhere (replaces Fraunces display) */
+:root { --serif: Inter, ui-sans-serif, system-ui, sans-serif; }
+h1, h2 { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-weight: 750; letter-spacing: -.035em; line-height: 1.08; font-variation-settings: normal; }
+h1 { font-size: clamp(40px, 5.4vw, 64px); }
+h2 { font-size: clamp(30px, 3.6vw, 44px); }
+h1 span, h2 em { font-style: normal; font-weight: inherit; color: var(--clay); }
+.industries, .principle h3, .compare .grp td { font-style: normal; font-weight: 600; }
+.industries { font-size: 17px; letter-spacing: -.01em; }
+.principle h3 { font-size: 19px; }
+summary { font-size: 18px; font-weight: 600; }
+.price, .card .price, .stat { font-weight: 750; letter-spacing: -.035em; }
+.plan h3, .role-panel h3 { font-weight: 700; letter-spacing: -.02em; }
+.logo { font-family: Inter, sans-serif; font-weight: 800; letter-spacing: -.035em; font-size: 25px; }
+.compare .grp td { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
