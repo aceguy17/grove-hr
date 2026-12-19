@@ -2,3 +2,8 @@ node_modules
 dist
 *.tsbuildinfo
 dist-console
+
+.env*
+!.env.example
+*.sqlite*
+dist-workspace

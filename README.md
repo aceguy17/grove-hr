@@ -1,4 +1,8 @@
-# Grove HR demo
+# Grove HR
+
+**[Server-backed pilot and setup](WORKSPACE.md)** — Run the customer workspace locally with authentication, SQLite, company roles, leave approvals, Stripe test billing and Xero Payroll AU employee import. Use fictional data only.
+
+## Public demo
 
 **Marketing website:** [aceguy17.github.io/grove-hr/site/](https://aceguy17.github.io/grove-hr/site/) (static HTML and CSS in [`site/`](site/), with screenshots taken from this demo; the earlier indigo design is kept at [`site/classic/`](https://aceguy17.github.io/grove-hr/site/classic/)). Fonts: Inter and Fraunces (OFL).
 
