@@ -274,3 +274,8 @@ footer a { color: var(--on-dark-text); text-decoration: none; } footer a:hover {
 .theme-pick button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35); }
 .theme-pick button[aria-pressed="true"] { border-color: #fff; }
 footer .logo svg path:first-child { fill: var(--ochre) !important; }
+.theme-fab { position: fixed; z-index: 60; right: 18px; bottom: 18px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 10px 8px 16px; box-shadow: 0 12px 30px -10px var(--shadow-c); font-weight: 600; }
+.theme-fab button { width: 28px; height: 28px; box-shadow: none; border: 2px solid var(--paper); outline: 1px solid var(--line); }
+.theme-fab button[aria-pressed="true"] { outline: 2px solid var(--ink); }
+@media (max-width: 600px) { .theme-fab span { display: none; } .theme-fab { padding: 6px; right: 12px; bottom: 12px; } }
+@media print { .theme-fab { display: none; } }
