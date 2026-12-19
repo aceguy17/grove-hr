@@ -64,3 +64,14 @@
 
   const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear()
 })()
+;(() => {
+  const btns = document.querySelectorAll('[data-set-theme]')
+  const cur = () => document.documentElement.dataset.theme || 'harbour'
+  const sync = () => btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.setTheme === cur()))
+  btns.forEach((b) => b.addEventListener('click', () => {
+    document.documentElement.dataset.theme = b.dataset.setTheme
+    try { localStorage.setItem('grove-site-theme', b.dataset.setTheme) } catch (e) {}
+    sync()
+  }))
+  sync()
+})()
